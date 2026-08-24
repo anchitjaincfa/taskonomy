@@ -52,7 +52,7 @@ export function RollupSummary({ result }: { result: EngineResult }) {
             sub={`${automateCount} task${automateCount === 1 ? "" : "s"}`}
             value={`${formatUsdRange(rollup.automateCostMonthlyLow, rollup.automateCostMonthlyHigh)}`}
             valueSub="/mo in tools"
-            accent="text-blue-600 dark:text-blue-300"
+            accent="text-[#8C1515] dark:text-[#E88A84]"
           />
           <StatBlock
             icon={<BriefcaseIcon className="size-4" />}
@@ -60,7 +60,7 @@ export function RollupSummary({ result }: { result: EngineResult }) {
             sub={`${outsourceCount} task${outsourceCount === 1 ? "" : "s"}`}
             value={`${formatUsdRange(rollup.outsourceCostMonthlyLow, rollup.outsourceCostMonthlyHigh)}`}
             valueSub="/mo"
-            accent="text-amber-600 dark:text-amber-300"
+            accent="text-[#8A5511] dark:text-[#EAAB00]"
           />
           <StatBlock
             icon={<UsersIcon className="size-4" />}
@@ -68,7 +68,7 @@ export function RollupSummary({ result }: { result: EngineResult }) {
             sub={`${formatHours(rollup.hireHoursPerWeek)} hrs/wk`}
             value={`${formatUsdRange(rollup.hireCostMonthlyLow, rollup.hireCostMonthlyHigh)}`}
             valueSub="/mo"
-            accent="text-purple-600 dark:text-purple-300"
+            accent="text-[#00755A] dark:text-[#3FD3AC]"
           />
           <StatBlock
             icon={<EyeIcon className="size-4" />}
