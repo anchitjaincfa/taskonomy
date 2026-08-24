@@ -1,9 +1,37 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Working agreement for agents on this repo
 
-# This is NOT the Next.js you know
+This project was planned across 6 rounds of debate with Codex (see
+`docs/plan-v4-final.md`, `docs/plan-v5-corrections.md`,
+`docs/plan-v6-final-freeze.md` for the full trail) and is built by multiple
+Claude subagents working in parallel on disjoint parts of the tree. To keep
+that safe:
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## File ownership (do not cross these lines)
+- `lib/engine/types.ts`, `lib/engine/data/**`, `lib/engine/fixtures/**`:
+  owned by the integration pass only. If your task seems to require
+  changing these, STOP and report back instead of editing them — that's a
+  contract gap, not a local fix.
+- `package.json`, `package-lock.json`, `app/layout.tsx`, `app/globals.css`,
+  path aliases, `components.json`: owned by the foundation/integration
+  pass only. All dependencies and shadcn components needed for the whole
+  app were pre-installed before fan-out — you should not need new ones. If
+  you do, stop and report back.
+- Every other subagent gets an explicit file/directory allowlist in its task
+  prompt. Only touch files inside that allowlist.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Git
+- Subagents do not run `git add`/`git commit`/`git push`. The integration
+  pass stages and commits after each fan-out phase completes.
 
-<!-- END:nextjs-agent-rules -->
+## The engine contract
+- `calculateRole(input: EngineInput): EngineResult` in `lib/engine/calculate.ts`
+  is the ONLY way to get recommendations/costs. Never recompute totals
+  independently in a UI component — call the engine and render its output.
+- The report page must render `EngineResult` fields as-is (including
+  `sourceUrl`/`verifiedOn` per cost, `assumptions`/`exclusions`/`warnings`)
+  — don't invent a different shape.
+
+## Honesty bar
+- Every dollar figure in the product must trace to a real `sourceUrl` and
+  `verifiedOn` date in the catalog data. No invented numbers presented as
+  sourced.
