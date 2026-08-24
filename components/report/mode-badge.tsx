@@ -1,13 +1,17 @@
 import { cn } from "@/lib/utils";
 import type { Mode } from "@/lib/engine/types";
 
+// Accent colors drawn from Stanford's public secondary palette (Bright Red,
+// Gold, Teal) — see identity.stanford.edu/design-elements/color/ — kept
+// distinct from --primary (Cardinal Red) so the three modes stay legible
+// against each other.
 const MODE_STYLES: Record<Mode, string> = {
   AUTOMATE:
-    "bg-blue-500/10 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300",
+    "bg-[#B1040E]/10 text-[#8C1515] dark:bg-[#E0483F]/10 dark:text-[#E88A84]",
   OUTSOURCE:
-    "bg-amber-500/10 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300",
+    "bg-[#B26F16]/10 text-[#8A5511] dark:bg-[#EAAB00]/10 dark:text-[#EAAB00]",
   HIRE:
-    "bg-purple-500/10 text-purple-700 dark:bg-purple-400/10 dark:text-purple-300",
+    "bg-[#009B76]/10 text-[#00755A] dark:bg-[#00C08F]/10 dark:text-[#3FD3AC]",
 };
 
 const MODE_LABELS: Record<Mode, string> = {
